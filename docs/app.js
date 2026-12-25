@@ -99,7 +99,7 @@ function showPhoto(index){
   current=(index+items.length)%items.length
   const source=items[current].querySelector('img')
   const target=photo.querySelector('img')
-  target.src=source.dataset.src||source.src
+  target.src=source.src
   target.alt=source.alt
   photo.querySelector('output').textContent=(current+1)+' / '+items.length
   if(!motion.matches)target.animate([{opacity:.4},{opacity:1}],{duration:280})
@@ -117,7 +117,7 @@ const film=document.querySelector('#film'), player=film.querySelector('video')
 const films={studio:'studio.mp4',process:'process.mp4',nude:'nude.mp4',color:'color.mp4',shine:'shine.mp4',french:'french.mp4',details:'details.mp4'}
 document.querySelectorAll('[data-film]').forEach(button=>{
   button.onclick=()=>{
-    player.poster=button.querySelector('img').dataset.src
+    player.poster=button.querySelector('img').currentSrc||button.querySelector('img').src
     player.src=films[button.dataset.film]
     film.showModal()
     player.play().catch(()=>player.focus())
