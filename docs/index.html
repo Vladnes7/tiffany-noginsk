@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://yandex.ru; script-src 'self'; style-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#08766f">
 <meta name="description" content="Демонстрационный сайт студии Tiffany в Ногинске. Услуги, цены, работы мастеров и контакты. Связь со студией для записи.">
-<title>Прототип · Tiffany — салон красоты в Ногинске</title>
+<title>Tiffany — салон красоты в Ногинске</title>
 <link rel="stylesheet" href="style.css">
 <body id="top">
 <header>
@@ -16,21 +18,21 @@
 <main>
 <section class="hero">
 <img class="muse" src="muse.webp" alt="" fetchpriority="high">
-<div class="intro"><p>Салон красоты<br><i>в&nbsp;Ногинске</i></p>
+<div class="intro"><div class="city">Салон красоты в Ногинске</div><p>Красота<br><i>в деталях<svg viewBox="0 0 310 27" aria-hidden="true"><path d="M3 22Q153 -5 304 11Q185 8 98 24"/></svg></i></p>
 <div class="actions"><button data-book>Записаться </button><a href="#services">Услуги и цены </a></div></div>
 <h1>TIFFANY</h1>
 <span class="signature" aria-hidden="true">Tiffany Studio</span>
 </section>
-<section class="values" aria-label="Что отмечают гости">
-<h2>За что нас <i>любят</i></h2>
-<div class="qualities">
-<article><img src="p6.webp" alt="Палитра покрытий"><h3>Выбор оттенков</h3><p>Гости отмечают большую палитру покрытий и выбор дизайнов.</p></article>
-<article><img src="p117.webp" alt="Подготовка ногтей"><h3>Внимание к деталям</h3><p>Перед маникюром мастер уточняет форму и длину ногтей.</p></article>
-<article><img src="p26.webp" alt="Маникюрный зал"><h3>Забота о чистоте</h3><p>Гости рассказывают, что пакет с инструментами открывают при них.</p></article>
+<div class="ribbon" aria-hidden="true"><div><span>Маникюр ✦ Педикюр ✦ Лазерная эпиляция ✦ Ресницы ✦ Массаж лица ✦ </span><span>Маникюр ✦ Педикюр ✦ Лазерная эпиляция ✦ Ресницы ✦ Массаж лица ✦ </span><span>Маникюр ✦ Педикюр ✦ Лазерная эпиляция ✦ Ресницы ✦ Массаж лица ✦ </span><span>Маникюр ✦ Педикюр ✦ Лазерная эпиляция ✦ Ресницы ✦ Массаж лица ✦ </span><span>Маникюр ✦ Педикюр ✦ Лазерная эпиляция ✦ Ресницы ✦ Массаж лица ✦ </span></div></div>
+<section class="values"><h2>За что нас <i>любят</i></h2>
+<div class="perks"><article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 3Q24 21 43 23Q24 25 23 43Q21 25 3 23Q21 21 23 3ZM38 2v10m-5-5h10"/></svg><div><h3>Выбор оттенков</h3><p>От полупрозрачного нюда до глубокого бордового.</p></div></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38Q7 6 40 6Q42 40 6 38ZM4 43 32 15"/></svg><div><h3>Внимание к деталям</h3><p>Перед маникюром обсуждаем форму и длину ногтей.</p></div></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 10V21Q41 36 24 44Q7 36 7 21V10ZM15 22l7 7 11-12"/></svg><div><h3>Чистота</h3><p>Гости отмечают, что мастер открывает пакет с инструментами при них.</p></div></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a20 20 0 1 0 .01 0M24 11v14l10 5"/></svg><div><h3>Время для себя</h3><p>В часовой массаж лица входит маска в завершение процедуры.</p></div></article>
 </div></section>
 <section id="services" tabindex="-1">
 <h2>Услуги <i>и цены</i></h2>
-<div class="list"><div class="service"><h3>Ногтевой сервис</h3><button data-book><strong>Маникюр с покрытием</strong><small>1 ч</small><b>2 000 ₽</b></button></div><div class="service"><h3>Уход за стопами</h3><button data-book><strong>Педикюр smart без покрытия</strong><b>2 700 ₽</b></button></div><div class="service"><h3>Эпиляция</h3><button data-book><strong>Лазерная эпиляция<em>Комплекс М — голени + бикини + подмышки</em></strong><small>1 ч</small><b>3 700 ₽</b></button></div><div class="service"><h3>Ресницы</h3><button data-book><strong>Наращивание ресниц</strong><small>1 ч</small><b>2 000 ₽</b></button></div><div class="service"><h3>Уход за лицом</h3><button data-book><strong>Массаж лица на профессиональной косметике <em>+ маска в подарок</em></strong><small>1 ч</small><b>2 000 ₽</b></button></div></div></section>
+<div class="list"><button class="service" data-book><span>Ногтевой сервис</span><strong>Маникюр с покрытием</strong><small>1 ч</small><b>2 000 ₽</b></button><button class="service" data-book><span>Уход за стопами</span><strong>Педикюр smart без покрытия</strong><b>2 700 ₽</b></button><button class="service" data-book><span>Эпиляция</span><strong>Лазерная эпиляция<em>Комплекс М — голени + бикини + подмышки</em></strong><small>1 ч</small><b>3 700 ₽</b></button><button class="service" data-book><span>Ресницы</span><strong>Наращивание ресниц</strong><small>1 ч</small><b>2 000 ₽</b></button><button class="service" data-book><span>Уход за лицом</span><strong>Массаж лица на профессиональной косметике <em>+ маска в подарок</em></strong><small>1 ч</small><b>2 000 ₽</b></button></div></section>
 <section id="works">
 <div class="bar"><h2>Галерея <i>Tiffany</i></h2><span class="signature" aria-hidden="true">Portfolio</span></div>
 <div class="filters" aria-label="Категории фотографий"><button aria-pressed="true" data-group="0">Все фото</button><button aria-pressed="false" data-group="1">Маникюр</button><button aria-pressed="false" data-group="2">Эпиляция</button><button aria-pressed="false" data-group="3">Студия</button></div><div class="track">
@@ -63,19 +65,18 @@
 
 </div><button id="more" class="gold">Ещё фотографии</button></section>
 <section id="about"><h2>Внутри <i>Tiffany</i></h2>
-<div id="video"><button data-film="studio" aria-label="Видео из фотографий. В студии"><img loading="lazy" src="p25.webp" alt=""><span>В студии · 0:12</span></button><button data-film="process" aria-label="Видео из фотографий. Покрытие"><img loading="lazy" src="p115.webp" alt=""><span>Покрытие · 0:12</span></button><button data-film="nude" aria-label="Видео из фотографий. Нюд"><img loading="lazy" src="p210.webp" alt=""><span>Нюд · 0:10</span></button><button data-film="color" aria-label="Видео из фотографий. Цвет"><img loading="lazy" src="p205.webp" alt=""><span>Цвет · 0:10</span></button><button data-film="shine" aria-label="Видео из фотографий. Блеск"><img loading="lazy" src="p202.webp" alt=""><span>Блеск · 0:10</span></button><button data-film="french" aria-label="Видео из фотографий. Светлые оттенки"><img loading="lazy" src="p23.webp" alt=""><span>Светлые оттенки · 0:10</span></button><button data-film="details" aria-label="Видео из фотографий. Детали"><img loading="lazy" src="p200.webp" alt=""><span>Детали · 0:10</span></button>
-</div><small>Видеоподборки из фотографий студии и её гостей</small></section>
-<section id="reviews">
-<div class="rating"><h2>Отзывы <i>гостей</i></h2><p>5,0 <span aria-label="5 из 5">★★★★★</span></p>
-<p>58 оценок · 53 отзыва</p><small>По данным Яндекс Карт на 23 декабря 2026 г.</small>
-<a href="https://yandex.ru/maps/org/tiffani/228837459130/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a></div>
-<iframe loading="lazy" title="Отзывы гостей Tiffany с именами на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/228837459130?comments"></iframe>
+<div id="video"><button data-film="studio" aria-label="Видео из фотографий. В студии"><img loading="lazy" src="p25.webp" alt=""></button><button data-film="process" aria-label="Видео из фотографий. Покрытие"><img loading="lazy" src="p115.webp" alt=""></button><button data-film="nude" aria-label="Видео из фотографий. Нюд"><img loading="lazy" src="p210.webp" alt=""></button><button data-film="color" aria-label="Видео из фотографий. Цвет"><img loading="lazy" src="p205.webp" alt=""></button><button data-film="shine" aria-label="Видео из фотографий. Блеск"><img loading="lazy" src="p202.webp" alt=""></button><button data-film="french" aria-label="Видео из фотографий. Светлые оттенки"><img loading="lazy" src="p23.webp" alt=""></button><button data-film="details" aria-label="Видео из фотографий. Детали"><img loading="lazy" src="p200.webp" alt=""></button>
+</div></section>
+<section id="reviews"><h2>Отзывы <i>гостей</i></h2>
+<div class="score"><a href="https://yandex.ru/maps/org/tiffani/228837459130/reviews/" target="_blank" rel="noopener noreferrer"><b>Я</b>ндекс Карты</a> <strong>5,0</strong><span>★★★★★</span> <small>58 оценок · 53 отзыва</small></div>
+<div class="viewport" tabindex="0" role="region" aria-label="Лента отзывов гостей"><div class="cards"><article><div class="author"><span aria-hidden="true">О</span><div>Ольга<small>14 декабря 2026</small></div></div><p>После часового массажа лица с маской Ольга отметила, как хорошо удалось расслабиться. Понравились уют студии и бесплатная парковка.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article><article><div class="author"><span aria-hidden="true">В</span><div>Виктория<small>4 декабря 2026</small></div></div><p>Уже на первом визите Виктория почувствовала себя как в гостях. С мастером обсудили длину и форму ногтей, покрытие получилось ровным.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article><article><div class="author"><span aria-hidden="true">С</span><div>Светлана<small>6 декабря 2026</small></div></div><p>Перед лазерной эпиляцией мастер подробно рассказала о процедуре, подобрала параметры под тип кожи и волос и объяснила уход.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article><article><div class="author"><span aria-hidden="true">А</span><div>Анна<small>21 апреля 2025</small></div></div><p>Для Анны особенно важна чистота. Она отметила, что мастер вскрыла пакет со стерильными инструментами при ней.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article><article><div class="author"><span aria-hidden="true">А</span><div>Аня<small>12 апреля 2025</small></div></div><p>Аня регулярно ходит на маникюр к Кристине. Ей нравится, что мастер работает аккуратно и справляется за час.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article><article><div class="author"><span aria-hidden="true">В</span><div>Виктория<small>5 декабря 2026</small></div></div><p>Виктории запомнились интерьер студии и внимательное отношение мастеров. Особенно понравилось, сколько оттенков покрытия можно выбрать.</p><div class="stars" aria-label="5 из 5">★★★★★</div></article></div></div>
+<div class="reviewFoot"><small>Избранные отзывы в пересказе · Данные на 23.12.2026</small><button id="pause">Пауза</button><a href="https://yandex.ru/maps/org/tiffani/228837459130/reviews/" target="_blank" rel="noopener noreferrer">Все отзывы</a></div>
 </section>
 <section id="location"><h2>Как нас <i>найти</i></h2>
 <div class="route"><img loading="lazy" src="p9.webp" alt="Дверь с бирюзовой вывеской Tstudio на фото из Яндекс Карт">
 <div><h3>Ногинск</h3><p>Территория Промплощадка № 1, стр. 1</p><p>Ориентир на фото из Яндекс Карт — круглая вывеска Tstudio у двери.</p>
-<a class="gold" href="https://yandex.ru/maps/?rtext=~55.876151,38.468446&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
-<a href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
+<a class="gold" href="https://yandex.ru/maps/?rtext=~55.876151,38.468446&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+<a href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
 <iframe loading="lazy" title="Tiffany на карте Ногинска" src="https://yandex.ru/map-widget/v1/?ll=38.468446%2C55.876151&amp;z=17&amp;mode=search&amp;oid=228837459130&amp;ol=biz"></iframe></div>
 </section>
 </main>
@@ -86,20 +87,20 @@
 <a class="phone" href="tel:+79037751762">+7 903 775-17-62</a>
 <button class="copy" aria-live="polite">Скопировать номер</button></div>
 <div><h3>Студия</h3><a href="#services">Услуги и цены</a><a href="#works">Галерея</a><a href="#about">Видео</a><a href="#reviews">Отзывы</a></div>
-<div><h3>Как нас найти</h3><p>Московская область, Ногинск,<br>территория Промплощадка № 1, стр. 1</p><a class="map" href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener">Открыть Яндекс Карты</a></div>
+<div><h3>Как нас найти</h3><p>Московская область, Ногинск,<br>территория Промплощадка № 1, стр. 1</p><a class="map" href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты</a></div>
 <div><h3>Мы на связи</h3><div class="social">
-<a href="https://max.ru/u/f9LHodD0cOKRQ72Dit7u06Likz7WLAxzrOLMrOmLWkN39n22pd70Twz2pp0" target="_blank" rel="noopener" title="Профиль Tstudio в MAX"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2A10 10 0 0 0 2 12c0 3 1 4.7.4 8.4q0 1.4 1.6 1l3.6-.6A10 10 0 1 0 12 2Zm0 5a5 5 0 0 0-5 5l.5 5 3-.3A5 5 0 1 0 12 7"/></svg>MAX</a>
-<a href="https://wa.me/79037751762" target="_blank" rel="noopener" title="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 20 2 22l1.5-5A9.5 9.5 0 1 1 7 20Z"/><path d="M8 6q-3 2 0 7t8 4l1-2-3-2-1.6 1.4q-3-1.8-3.5-4L10 9 9 6Z"/></svg>WhatsApp</a>
-<a href="https://t.me/+HBW7rR2VUtY3NzZi" target="_blank" rel="noopener" title="Приглашение в Telegram"><svg viewBox="0 0 24 24"><path d="M2 11 21 3q2-.7 1.5 2L19 21q-.3 1-2 0l-7-5 8-9-11 7-5-1q-2-1 0-2"/></svg>Telegram</a>
-<a href="https://vk.ru/tiffany_studio_noginsk" target="_blank" rel="noopener" title="Сообщество ВКонтакте"><svg viewBox="0 0 24 24"><path d="M1 6h4q1 6 5 8V6h4v5q3-1 5-5h4q-1 4-5 7 4 2 5 6h-4q-2-4-5-4v4Q3 19 1 6"/></svg>ВКонтакте</a>
-</div><button class="theme" role="switch" aria-checked="true"><span></span>Тёмный футер</button></div></div>
-<div class="base"><span>Tiffany Studio · Демо-версия</span><a href="#top">Наверх</a></div>
+<a href="https://max.ru/u/f9LHodD0cOKRQ72Dit7u06Likz7WLAxzrOLMrOmLWkN39n22pd70Twz2pp0" target="_blank" rel="noopener noreferrer" title="Профиль Tstudio в MAX"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2A10 10 0 0 0 2 12c0 3 1 4.7.4 8.4q0 1.4 1.6 1l3.6-.6A10 10 0 1 0 12 2Zm0 5a5 5 0 0 0-5 5l.5 5 3-.3A5 5 0 1 0 12 7"/></svg>MAX</a>
+<a href="https://wa.me/79037751762" target="_blank" rel="noopener noreferrer" title="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 20 2 22l1.5-5A9.5 9.5 0 1 1 7 20Z"/><path d="M8 6q-3 2 0 7t8 4l1-2-3-2-1.6 1.4q-3-1.8-3.5-4L10 9 9 6Z"/></svg>WhatsApp</a>
+<a href="https://t.me/+HBW7rR2VUtY3NzZi" target="_blank" rel="noopener noreferrer" title="Приглашение в Telegram"><svg viewBox="0 0 24 24"><path d="M2 11 21 3q2-.7 1.5 2L19 21q-.3 1-2 0l-7-5 8-9-11 7-5-1q-2-1 0-2"/></svg>Telegram</a>
+<a href="https://vk.ru/tiffany_studio_noginsk" target="_blank" rel="noopener noreferrer" title="Сообщество ВКонтакте"><svg viewBox="0 0 24 24"><path d="M1 6h4q1 6 5 8V6h4v5q3-1 5-5h4q-1 4-5 7 4 2 5 6h-4q-2-4-5-4v4Q3 19 1 6"/></svg>ВКонтакте</a>
+</div><button class="theme" aria-label="Тёмная тема футера" role="switch" aria-checked="true"><span></span></button></div></div>
+<div class="base"><span>Tiffany Studio</span><a href="#top">Наверх</a></div>
 </footer>
 <dialog aria-labelledby="title"><form method="dialog">
 <button class="close" aria-label="Закрыть">×</button>
-<h2 id="title">Запись</h2>
+<h2 tabindex="-1" id="title">Запись</h2>
 <p id="choice"></p>
-<p>Выберите, как связаться со студией. Время визита подтвердит администратор.</p><div class="channels"><a href="tel:+79037751762">Позвонить</a><a id="wa" href="https://wa.me/79037751762" target="_blank" rel="noopener">WhatsApp</a><a id="max" target="_blank" rel="noopener">MAX</a></div>
+<p>Выберите, как связаться со студией. Время визита подтвердит администратор.</p><div class="channels"><a href="tel:+79037751762">Позвонить</a><a id="wa" href="https://wa.me/79037751762" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="max" target="_blank" rel="noopener noreferrer">MAX</a></div>
 <a href="#contacts">Контакты студии</a> · <a href="#services">К списку услуг </a>
 </form></dialog>
 <dialog id="photo" aria-label="Фото работы"><form method="dialog"><button class="close" aria-label="Закрыть фото">×</button><img alt=""><div class="pager"><button type="button">Назад</button><output></output><button type="button">Далее</button></div></form></dialog>

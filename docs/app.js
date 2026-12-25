@@ -7,6 +7,7 @@ function update(){
   header.classList.toggle('compact',scrollY>45)
   const progress=motion.matches?0:Math.min(1,scrollY/(hero.offsetHeight*.75))
   hero.style.setProperty('--sc-p',progress)
+  document.querySelector('.ribbon div').style.translate=motion.matches?'none':-Math.min(scrollY,hero.offsetHeight*1.5)*.32+'px 0'
 }
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
@@ -24,7 +25,7 @@ document.querySelectorAll('[data-book]').forEach(button=>{
     document.querySelector('#choice').textContent=button.querySelector('strong')?button.innerText.split('\n').join(' · '):''
     const service=button.querySelector('strong')?.innerText.replace(/\s+/g,' ')
     document.querySelector('#wa').href='https://wa.me/79037751762?text='+encodeURIComponent('Здравствуйте! Хочу записаться'+(service?' на услугу «'+service+'»':'')+'. Когда есть свободное время?')
-    dialog.showModal()
+    dialog.showModal();document.querySelector('#title').focus({preventScroll:true})
   }
 })
 document.querySelector('#max').href=document.querySelector('.social a').href
@@ -117,3 +118,46 @@ copy.onclick=async()=>{
   }
   setTimeout(()=>copy.textContent='Скопировать номер',3500)
 }
+
+// The second copy is visual only. Keep the original cards available to assistive technology.
+const viewport=document.querySelector('.viewport')
+const cards=viewport.querySelector('.cards')
+const pause=document.querySelector('#pause')
+const copyCards=cards.cloneNode(true)
+copyCards.setAttribute('aria-hidden','true')
+viewport.append(copyCards)
+let paused=motion.matches,hovered=false,visible=false,previous=0,offset=0
+function syncPause(){
+  pause.textContent=paused?'Запустить ленту':'Пауза'
+}
+syncPause()
+pause.onclick=()=>{paused=!paused;syncPause()}
+function stopReading(){paused=true;syncPause()}
+viewport.onpointerenter=e=>{hovered=e.pointerType==='mouse'}
+viewport.onpointerleave=()=>hovered=false
+viewport.onpointerdown=stopReading
+viewport.onfocus=stopReading
+viewport.onwheel=e=>{if(e.deltaX)stopReading()}
+motion.addEventListener('change',()=>{paused=motion.matches;syncPause()})
+function roll(now){
+  if(!visible)return
+  const dt=Math.min(50,now-previous)
+  previous=now
+  if(!paused&&!hovered){
+    offset+=dt*.027
+    if(offset>=1){
+      viewport.scrollLeft=(viewport.scrollLeft+Math.floor(offset))%cards.offsetWidth
+      offset%=1
+    }
+  }
+  requestAnimationFrame(roll)
+}
+new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting&&!visible){visible=true;requestAnimationFrame(roll)}
+  else if(!entry.isIntersecting)visible=false
+}).observe(viewport)
+document.querySelectorAll('.perks article').forEach((el,i)=>{
+  el.classList.add('reveal')
+  el.style.setProperty('--delay',i*75+'ms')
+  observer.observe(el)
+})
