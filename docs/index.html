@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#08766f">
-<meta name="description" content="Демонстрационный сайт студии Tiffany в Ногинске. Услуги, цены, работы мастеров и контакты. Онлайн-запись в деморежиме.">
+<meta name="description" content="Демонстрационный сайт студии Tiffany в Ногинске. Услуги, цены, работы мастеров и контакты. Связь со студией для записи.">
 <title>Прототип · Tiffany — салон красоты в Ногинске</title>
 <link rel="stylesheet" href="style.css">
 <body id="top">
 <header>
 <a class="brand" href="#top" aria-label="Tiffany, наверх"><span>T</span><small>Студия<br>красоты</small></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Меню <i></i></button>
-<nav id="nav"><a href="#services">Услуги и цены</a><a href="#works">Работы</a><a href="#about">Студия и видео</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a><button data-book>Записаться </button></nav>
+<nav id="nav"><a href="#services">Услуги и цены</a><a href="#works">Работы</a><a href="#about">Видео</a><a href="#reviews">Отзывы</a><a href="#location">Как найти</a><a href="#contacts">Контакты</a><button data-book>Записаться </button></nav>
 </header>
 <main>
 <section class="hero">
@@ -30,38 +30,53 @@
 </div></section>
 <section id="services" tabindex="-1">
 <h2>Услуги <i>и цены</i></h2>
-<div class="features">
-<button data-pick="0"><img src="p116.webp" alt=""><span>Маникюр</span></button>
-<button data-pick="3"><img src="p112.webp" alt=""><span>Ресницы</span></button>
-<button data-pick="2"><img src="p29.webp" alt=""><span>Эпиляция</span></button>
-</div>
-<div class="list">
-<button data-book><strong>Маникюр с покрытием</strong><small>1 ч</small><b>2 000 ₽</b></button>
-<button data-book><strong>Педикюр smart без покрытия</strong><b>2 700 ₽</b></button>
-<button data-book><strong>Лазерная эпиляция<em>Комплекс М — голени + бикини + подмышки</em></strong><small>1 ч</small><b>3 700 ₽</b></button>
-<button data-book><strong>Наращивание ресниц</strong><small>1 ч</small><b>2 000 ₽</b></button>
-<button data-book><strong>Массаж лица на профессиональной косметике <em>+ маска в подарок</em></strong><small>1 ч</small><b>2 000 ₽</b></button>
-</div>
-</section>
+<div class="list"><div class="service"><h3>Ногтевой сервис</h3><button data-book><strong>Маникюр с покрытием</strong><small>1 ч</small><b>2 000 ₽</b></button></div><div class="service"><h3>Уход за стопами</h3><button data-book><strong>Педикюр smart без покрытия</strong><b>2 700 ₽</b></button></div><div class="service"><h3>Эпиляция</h3><button data-book><strong>Лазерная эпиляция<em>Комплекс М — голени + бикини + подмышки</em></strong><small>1 ч</small><b>3 700 ₽</b></button></div><div class="service"><h3>Ресницы</h3><button data-book><strong>Наращивание ресниц</strong><small>1 ч</small><b>2 000 ₽</b></button></div><div class="service"><h3>Уход за лицом</h3><button data-book><strong>Массаж лица на профессиональной косметике <em>+ маска в подарок</em></strong><small>1 ч</small><b>2 000 ₽</b></button></div></div></section>
 <section id="works">
-<div class="bar"><h2>Работы <i>мастеров</i></h2><span class="signature" aria-hidden="true">Portfolio</span></div>
-<div class="track">
-<button id=zoom><img src="p21.webp" alt="Молочный с блёстками"><span>Молочный с блёстками </span></button><button ><img src="p17.webp" alt="Бордовый"><span>Бордовый </span></button><button ><img src="p22.webp" alt="Нюд"><span>Нюд </span></button><button ><img src="p23.webp" alt="Френч"><span>Френч </span></button><button ><img src="p24.webp" alt="Естественный блеск"><span>Естественный блеск </span></button>
-<button><img src="p16.webp" alt="Розовый с блёстками"><span>Розовый с блёстками</span></button></div><small>Маникюр · Фото из галереи Tiffany на Яндекс Картах</small>
-</section>
-<section id="about">
-<div><h2>Внутри <i>Tiffany</i></h2>
-<p>В нашей студии в Ногинске можно сделать маникюр и педикюр, оформить брови или нарастить ресницы. Для ухода за лицом есть часовой массаж с маской.</p>
-<a href="#contacts">Как нас найти </a></div>
-<div id="video"><button data-film="studio"><img src="p25.webp" alt=""><span>Студия · 0:12</span></button>
-<button data-film="process"><img src="p115.webp" alt=""><span>Покрытие · 0:12</span></button>
-<small>Видео из фотографий Tiffany · Яндекс Карты и <a href="https://vk.ru/tiffany_studio_noginsk" target="_blank" rel="noopener">VK </a></small></div>
-</section>
+<div class="bar"><h2>Галерея <i>Tiffany</i></h2><span class="signature" aria-hidden="true">Portfolio</span></div>
+<div class="filters" aria-label="Категории фотографий"><button aria-pressed="true" data-group="0">Все фото</button><button aria-pressed="false" data-group="1">Маникюр</button><button aria-pressed="false" data-group="2">Эпиляция</button><button aria-pressed="false" data-group="3">Студия</button></div><div class="track">
+<button data-kind="1" id="zoom" ><img loading="lazy" src="p21.webp" alt="Маникюр · фото 1"></button>
+<button data-kind="1" ><img loading="lazy" src="p17.webp" alt="Маникюр · фото 2"></button>
+<button data-kind="1" ><img loading="lazy" src="p22.webp" alt="Маникюр · фото 3"></button>
+<button data-kind="1" ><img loading="lazy" src="p23.webp" alt="Маникюр · фото 4"></button>
+<button data-kind="1" ><img loading="lazy" src="p24.webp" alt="Маникюр · фото 5"></button>
+<button data-kind="1" ><img loading="lazy" src="p16.webp" alt="Маникюр · фото 6"></button>
+<button data-kind="1" ><img loading="lazy" src="p201.webp" alt="Маникюр · фото 7"></button>
+<button data-kind="1" ><img loading="lazy" src="p202.webp" alt="Маникюр · фото 8"></button>
+<button data-kind="1" ><img loading="lazy" src="p205.webp" alt="Маникюр · фото 9"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p209.webp" alt="Маникюр · фото 10"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p210.webp" alt="Маникюр · фото 11"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p19.webp" alt="Маникюр · фото 12"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p20.webp" alt="Маникюр · фото 13"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p33.webp" alt="Маникюр · фото 14"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p4.webp" alt="Маникюр · фото 15"></button>
+<button data-kind="1" hidden ><img loading="lazy" src="p116.webp" alt="Маникюр · фото 16"></button>
+<button data-kind="2" hidden ><img loading="lazy" src="p29.webp" alt="Эпиляция · фото 17"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p25.webp" alt="Студия Tiffany · фото 18"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p26.webp" alt="Студия Tiffany · фото 19"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p0.webp" alt="Студия Tiffany · фото 20"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p6.webp" alt="Студия Tiffany · фото 21"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p200.webp" alt="Студия Tiffany · фото 22"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p203.webp" alt="Студия Tiffany · фото 23"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p204.webp" alt="Студия Tiffany · фото 24"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p206.webp" alt="Студия Tiffany · фото 25"></button>
+<button data-kind="3" hidden ><img loading="lazy" src="p208.webp" alt="Студия Tiffany · фото 26"></button>
+
+</div><button id="more" class="gold">Ещё фотографии</button></section>
+<section id="about"><h2>Внутри <i>Tiffany</i></h2>
+<div id="video"><button data-film="studio" aria-label="Видео из фотографий. В студии"><img loading="lazy" src="p25.webp" alt=""><span>В студии · 0:12</span></button><button data-film="process" aria-label="Видео из фотографий. Покрытие"><img loading="lazy" src="p115.webp" alt=""><span>Покрытие · 0:12</span></button><button data-film="nude" aria-label="Видео из фотографий. Нюд"><img loading="lazy" src="p210.webp" alt=""><span>Нюд · 0:10</span></button><button data-film="color" aria-label="Видео из фотографий. Цвет"><img loading="lazy" src="p205.webp" alt=""><span>Цвет · 0:10</span></button><button data-film="shine" aria-label="Видео из фотографий. Блеск"><img loading="lazy" src="p202.webp" alt=""><span>Блеск · 0:10</span></button><button data-film="french" aria-label="Видео из фотографий. Светлые оттенки"><img loading="lazy" src="p23.webp" alt=""><span>Светлые оттенки · 0:10</span></button><button data-film="details" aria-label="Видео из фотографий. Детали"><img loading="lazy" src="p200.webp" alt=""><span>Детали · 0:10</span></button>
+</div><small>Видеоподборки из фотографий студии и её гостей</small></section>
 <section id="reviews">
-<div class="bar"><h2>Отзывы <i>гостей</i></h2></div><div class="controls" aria-label="Страницы отзывов"></div>
-<div class="track">
-<article><div aria-label="5 из 5">★★★★★</div><h3>Массаж лица</h3><p>В отзыве отметили часовой массаж с маской в конце процедуры, чистоту в студии и бесплатную парковку.</p><small>14 декабря</small></article><article><div aria-label="5 из 5">★★★★★</div><h3>Лазерная эпиляция</h3><p>Перед процедурой мастер объяснила каждый этап, подобрала параметры под тип кожи и волос и рассказала об уходе.</p><small>6 декабря</small></article><article><div aria-label="5 из 5">★★★★★</div><h3>Первый визит</h3><p>На первом визите мастер уточнила пожелания по форме и длине. Особенно понравились ровное покрытие и тёплый приём.</p><small>4 декабря</small></article><article><div aria-label="5 из 5">★★★★★</div><h3>Маникюр</h3><p>Удалось подобрать удобное время. Маникюр занял около 45 минут, а покрытие долго держалось.</p><small>15 ноября</small></article><article><div aria-label="5 из 5">★★★★★</div><h3>Внимание к чистоте</h3><p>В отзыве отметили, что мастер вскрыла пакет со стерильными инструментами при госте. Понравились уют и скорость работы.</p><small>21 апреля 2025</small></article><article><div aria-label="5 из 5">★★★★★</div><h3>Выбор оттенков</h3><p>Среди достоинств студии в отзыве выделили интерьер, работу мастеров и большую палитру покрытий.</p><small>5 декабря</small></article>
-</div><small>Избранные отзывы в пересказе · <a href="https://yandex.ru/maps/org/tiffani/228837459130/reviews/" target="_blank" rel="noopener">Читать оригиналы на Яндекс Картах </a></small>
+<div class="rating"><h2>Отзывы <i>гостей</i></h2><p>5,0 <span aria-label="5 из 5">★★★★★</span></p>
+<p>58 оценок · 53 отзыва</p><small>По данным Яндекс Карт на 23 декабря 2026 г.</small>
+<a href="https://yandex.ru/maps/org/tiffani/228837459130/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a></div>
+<iframe loading="lazy" title="Отзывы гостей Tiffany с именами на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/228837459130?comments"></iframe>
+</section>
+<section id="location"><h2>Как нас <i>найти</i></h2>
+<div class="route"><img loading="lazy" src="p9.webp" alt="Дверь с бирюзовой вывеской Tstudio на фото из Яндекс Карт">
+<div><h3>Ногинск</h3><p>Территория Промплощадка № 1, стр. 1</p><p>Ориентир на фото из Яндекс Карт — круглая вывеска Tstudio у двери.</p>
+<a class="gold" href="https://yandex.ru/maps/?rtext=~55.876151,38.468446&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+<a href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
+<iframe loading="lazy" title="Tiffany на карте Ногинска" src="https://yandex.ru/map-widget/v1/?ll=38.468446%2C55.876151&amp;z=17&amp;mode=search&amp;oid=228837459130&amp;ol=biz"></iframe></div>
 </section>
 </main>
 <footer id="contacts">
@@ -70,7 +85,7 @@
 <div class="hello"><a class="brand" href="#top" aria-label="Tiffany, наверх"><span>T</span><small>Студия<br>красоты</small></a><h3>Связаться со студией</h3>
 <a class="phone" href="tel:+79037751762">+7 903 775-17-62</a>
 <button class="copy" aria-live="polite">Скопировать номер</button></div>
-<div><h3>Студия</h3><a href="#services">Услуги и цены</a><a href="#works">Работы мастеров</a><a href="#about">О студии</a><a href="#reviews">Отзывы</a></div>
+<div><h3>Студия</h3><a href="#services">Услуги и цены</a><a href="#works">Галерея</a><a href="#about">Видео</a><a href="#reviews">Отзывы</a></div>
 <div><h3>Как нас найти</h3><p>Московская область, Ногинск,<br>территория Промплощадка № 1, стр. 1</p><a class="map" href="https://yandex.ru/maps/org/tiffani/228837459130/" target="_blank" rel="noopener">Открыть Яндекс Карты</a></div>
 <div><h3>Мы на связи</h3><div class="social">
 <a href="https://max.ru/u/f9LHodD0cOKRQ72Dit7u06Likz7WLAxzrOLMrOmLWkN39n22pd70Twz2pp0" target="_blank" rel="noopener" title="Профиль Tstudio в MAX"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2A10 10 0 0 0 2 12c0 3 1 4.7.4 8.4q0 1.4 1.6 1l3.6-.6A10 10 0 1 0 12 2Zm0 5a5 5 0 0 0-5 5l.5 5 3-.3A5 5 0 1 0 12 7"/></svg>MAX</a>
@@ -82,12 +97,12 @@
 </footer>
 <dialog aria-labelledby="title"><form method="dialog">
 <button class="close" aria-label="Закрыть">×</button>
-<h2 id="title">Демозапись</h2>
+<h2 id="title">Запись</h2>
 <p id="choice"></p>
-<p>Заявка не отправляется. Для записи свяжитесь со студией.</p>
+<p>Выберите, как связаться со студией. Время визита подтвердит администратор.</p><div class="channels"><a href="tel:+79037751762">Позвонить</a><a id="wa" href="https://wa.me/79037751762" target="_blank" rel="noopener">WhatsApp</a><a id="max" target="_blank" rel="noopener">MAX</a></div>
 <a href="#contacts">Контакты студии</a> · <a href="#services">К списку услуг </a>
 </form></dialog>
-<dialog id="photo" aria-label="Фото работы"><form method="dialog"><button class="close" aria-label="Закрыть фото">×</button><img alt=""></form></dialog>
+<dialog id="photo" aria-label="Фото работы"><form method="dialog"><button class="close" aria-label="Закрыть фото">×</button><img alt=""><div class="pager"><button type="button">Назад</button><output></output><button type="button">Далее</button></div></form></dialog>
 <dialog id="film" aria-label="Видео"><form method="dialog"><button class="close" aria-label="Закрыть видео">×</button><video controls playsinline></video></form></dialog>
 <script src="app.js"></script>
 </body></html>

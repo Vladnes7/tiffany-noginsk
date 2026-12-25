@@ -22,10 +22,13 @@ document.querySelectorAll('[data-book]').forEach(button=>{
   button.onclick=()=>{
     if(menu.getAttribute('aria-expanded')==='true')menu.focus()
     document.querySelector('#choice').textContent=button.querySelector('strong')?button.innerText.split('\n').join(' · '):''
+    const service=button.querySelector('strong')?.innerText.replace(/\s+/g,' ')
+    document.querySelector('#wa').href='https://wa.me/79037751762?text='+encodeURIComponent('Здравствуйте! Хочу записаться'+(service?' на услугу «'+service+'»':'')+'. Когда есть свободное время?')
     dialog.showModal()
   }
 })
-dialog.querySelectorAll('a').forEach(link=>link.onclick=()=>dialog.close())
+document.querySelector('#max').href=document.querySelector('.social a').href
+dialog.querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=()=>dialog.close())
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{
     if(isIntersecting){target.classList.add('visible');observer.unobserve(target)}
@@ -40,16 +43,46 @@ header.addEventListener('focusout',event=>{
   if(!header.contains(event.relatedTarget))closeMenu()
 })
 const photo=document.querySelector('#photo')
-document.querySelectorAll('#works .track button').forEach(button=>{
-  button.onclick=()=>{
-    const source=button.querySelector('img')
-    photo.querySelector('img').src=source.src
-    photo.querySelector('img').alt=source.alt
-    photo.showModal()
-  }
+const gallery=Array.from(document.querySelectorAll('#works .track button'))
+let group='0', limit=12, current=0
+const more=document.querySelector('#more')
+const filtered=()=>gallery.filter(b=>group==='0'||b.dataset.kind===group)
+function refresh(){
+  const items=filtered()
+  gallery.forEach(b=>b.hidden=!items.slice(0,limit).includes(b))
+  if(items.length-limit<=2){items.forEach(b=>b.hidden=false);limit=items.length}
+  more.hidden=limit>=items.length
+  more.textContent='Ещё фотографии · '+(items.length-limit)
+}
+document.querySelectorAll('[data-group]').forEach(button=>button.onclick=()=>{
+  group=button.dataset.group
+  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  limit=12
+  refresh()
 })
+more.onclick=()=>{const next=filtered()[limit];limit+=12;refresh();next?.focus({preventScroll:true})}
+refresh()
+function showPhoto(index){
+  const items=filtered()
+  current=(index+items.length)%items.length
+  const source=items[current].querySelector('img')
+  const target=photo.querySelector('img')
+  target.src=source.src
+  target.alt=source.alt
+  photo.querySelector('output').textContent=(current+1)+' / '+items.length
+  if(!motion.matches)target.animate([{opacity:.4},{opacity:1}],{duration:280})
+}
+gallery.forEach(button=>button.onclick=()=>{showPhoto(filtered().indexOf(button));photo.showModal()})
+photo.querySelectorAll('.pager button').forEach((b,i)=>b.onclick=()=>showPhoto(current+(i?1:-1)))
+photo.onkeydown=e=>{
+  if(e.key==='ArrowRight')showPhoto(current+1)
+  if(e.key==='ArrowLeft')showPhoto(current-1)
+}
+let startX
+photo.ontouchstart=e=>startX=e.touches[0].clientX
+photo.ontouchend=e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50)showPhoto(current-Math.sign(dx))}
 const film=document.querySelector('#film'), player=film.querySelector('video')
-const films={studio:'studio.mp4',process:'process.mp4'}
+const films={studio:'studio.mp4',process:'process.mp4',nude:'nude.mp4',color:'color.mp4',shine:'shine.mp4',french:'french.mp4',details:'details.mp4'}
 document.querySelectorAll('[data-film]').forEach(button=>{
   button.onclick=()=>{
     player.src=films[button.dataset.film]
@@ -58,33 +91,6 @@ document.querySelectorAll('[data-film]').forEach(button=>{
   }
 })
 film.onclose=()=>player.pause()
-document.querySelectorAll('[data-pick]').forEach(button=>{
-  button.onclick=()=>{
-    document.querySelectorAll('.list button')[button.dataset.pick].click()
-  }
-})
-const reviews=document.querySelector('#reviews .track')
-const dots=document.querySelector('.controls')
-function pages(){
-  const count=innerWidth<=740?1:innerWidth<=1050?2:3
-  const total=Math.ceil(reviews.children.length/count)
-  if(dots.childElementCount===total)return
-  dots.replaceChildren()
-  for(let i=0;i<total;i++){
-    const dot=document.createElement('button')
-    dot.setAttribute('aria-label','Страница отзывов '+(i+1))
-    dot.onclick=()=>reviews.scrollTo({left:reviews.children[i*count].offsetLeft-reviews.children[0].offsetLeft,behavior:motion.matches?'instant':'smooth'})
-    dots.append(dot)
-  }
-  selected()
-}
-function selected(){
-  const index=Math.round(reviews.scrollLeft/(reviews.scrollWidth-reviews.clientWidth)*(dots.childElementCount-1))
-  Array.from(dots.children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
-}
-pages()
-addEventListener('resize',pages)
-reviews.addEventListener('scroll',selected,{passive:true})
 document.querySelectorAll('.qualities article,#works .track button,.features button,#video button,.closing,.footgrid>div').forEach((el,i)=>{
   el.classList.add('reveal')
   el.style.setProperty('--delay',(i%3)*75+'ms')
