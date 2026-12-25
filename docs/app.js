@@ -3,16 +3,47 @@ const menu=document.querySelector('#menu')
 const dialog=document.querySelector('dialog')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const hero=document.querySelector('.hero')
+const desktop=matchMedia('(min-width:1051px) and (hover:hover)')
+const ribbon=document.querySelector('.ribbon div')
+let height=hero.offsetHeight, lastY=-1, frame=0
 function update(){
-  header.classList.toggle('compact',scrollY>45)
-  const progress=motion.matches?0:Math.min(1,scrollY/(hero.offsetHeight*.75))
-  hero.style.setProperty('--sc-p',progress)
-  document.querySelector('.ribbon div').style.translate=motion.matches?'none':-Math.min(scrollY,hero.offsetHeight*1.5)*.32+'px 0'
+  frame=0
+  const y=Math.min(Math.max(0,scrollY),height*1.5)
+  if(y===lastY)return
+  lastY=y
+  hero.style.setProperty('--sc-p',Math.min(1,y/(height*.75)))
+  ribbon.style.translate=-y*.32+'px 0'
 }
-addEventListener('scroll',update,{passive:true})
-addEventListener('resize',update)
-motion.addEventListener('change',update)
-update()
+function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+function configure(){
+  removeEventListener('scroll',schedule)
+  cancelAnimationFrame(frame)
+  frame=0
+  lastY=-1
+  if(desktop.matches&&!motion.matches){
+    height=hero.offsetHeight
+    addEventListener('scroll',schedule,{passive:true})
+    schedule()
+  }else{
+    hero.style.removeProperty('--sc-p')
+    ribbon.style.removeProperty('translate')
+  }
+}
+desktop.addEventListener('change',configure)
+motion.addEventListener('change',configure)
+new ResizeObserver(configure).observe(hero)
+new IntersectionObserver(([entry])=>header.classList.toggle('compact',!entry.isIntersecting)).observe(document.querySelector('.top-marker'))
+configure()
+
+// Defer below-the-fold media until it approaches the viewport.
+const mediaObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    const media=entry.target
+    media.src=media.dataset.src
+    mediaObserver.unobserve(media)
+  }
+},{rootMargin:'320px 0px'})
+document.querySelectorAll('[data-src]').forEach(media=>mediaObserver.observe(media))
 function closeMenu(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
@@ -68,7 +99,7 @@ function showPhoto(index){
   current=(index+items.length)%items.length
   const source=items[current].querySelector('img')
   const target=photo.querySelector('img')
-  target.src=source.src
+  target.src=source.dataset.src||source.src
   target.alt=source.alt
   photo.querySelector('output').textContent=(current+1)+' / '+items.length
   if(!motion.matches)target.animate([{opacity:.4},{opacity:1}],{duration:280})
@@ -86,12 +117,17 @@ const film=document.querySelector('#film'), player=film.querySelector('video')
 const films={studio:'studio.mp4',process:'process.mp4',nude:'nude.mp4',color:'color.mp4',shine:'shine.mp4',french:'french.mp4',details:'details.mp4'}
 document.querySelectorAll('[data-film]').forEach(button=>{
   button.onclick=()=>{
+    player.poster=button.querySelector('img').dataset.src
     player.src=films[button.dataset.film]
     film.showModal()
     player.play().catch(()=>player.focus())
   }
 })
-film.onclose=()=>player.pause()
+film.onclose=()=>{
+  player.pause()
+  player.removeAttribute('src')
+  player.load()
+}
 document.querySelectorAll('.qualities article,#works .track button,.features button,#video button,.closing,.footgrid>div').forEach((el,i)=>{
   el.classList.add('reveal')
   el.style.setProperty('--delay',(i%3)*75+'ms')
