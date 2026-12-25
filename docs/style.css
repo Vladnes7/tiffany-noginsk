@@ -136,7 +136,7 @@ h1{position:absolute;z-index:-2;top:15%;width:100%;text-align:center;font:700 24
 .intro i{color:inherit}
 .actions a{padding:13px 22px;background:#fffc;color:var(--ink);border-radius:40px}
 .signature{font:6vw/1 Signature,cursive;display:block;transform:rotate(-10deg);color:#075e58}
-.hero .signature{position:absolute;right:5%;top:60%;animation:unfold 1.15s .4s both}
+.hero .signature{position:absolute;right:5%;top:60%;white-space:nowrap;animation:signature-in 1.15s .4s backwards}
 a,button{transition:color .25s,background-color .25s,box-shadow .3s,translate .3s}
 :is(nav,.actions,footer) :is(a,button):hover,.list button:hover{translate:0 -3px}
 .actions a:hover,nav button:hover,.actions button:hover,.gold:hover{box-shadow:0 10px 24px #04393433;background:#b1f3ea;color:#113e39;text-decoration:none}
@@ -442,3 +442,4 @@ body:has(dialog[open]){overflow:hidden}
 .viewport{padding-inline:6vw}
 .viewport:focus-visible,.viewport:hover{mask-image:none}
 @media(max-width:740px){.viewport{padding-inline:8vw;mask-image:none}}
+@keyframes signature-in{from{opacity:0;translate:-.14em .05em}to{opacity:1;translate:0 0}}
